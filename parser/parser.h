@@ -1,0 +1,48 @@
+#ifndef PARSER_H
+#define PARSER_H
+
+#include "../lexer/lexer.h"
+#include "ast.h"
+#include <variant>
+
+/*
+ * Here is our PRDP
+ * For our parser we must define a CFG first:
+ * PROGRAM      -> STMNT_LIST
+ * STMNT_LIST   -> STMNT STMNT_LIST | ε
+ * STMT         -> CMD | LOOP
+ * LOOP         -> LoopStart STMT_LIST LoopEnd 
+ * CMD          -> Inc | Dec | L | R | In | Out  
+ */
+
+/* 
+ * First-Sets
+ * ----------
+ * First(PROGRAM)   = {First(STMT_LIST)} = {Inc. Dec. L. R. In. Out. LoopStart. ε}
+ * First(STMT_LIST) = {First(STMT)} = {First(STMT). ε} = {Inc. Dec. L. R. In. Out. LoopStart. ε}
+ * First(STMT)      = {First(CMD). First(LOOP)} = {Inc. Dec. L. R. In. Out. LoopStart}
+ * First(LOOP)      = {LoopStart}
+ * First(CND)       = {Inc. Dec. L. R. In. Out}
+ */
+
+/* 
+ * Follow-Sets
+ * ----------
+ * Follow(PROGRAM)      = {Eof}
+ * Follow(STMT_LIST)    = {Eof}
+ * Follow(STMT)         = {Inc, Dec, L, R< In, Out, LoopStart, Eof}
+ * Follow(LOOP)         = {Inc, Dec, L, R< In, Out, LoopStart, Eof} 
+ * Follow(CND)          = {Inc, Dec, L, R< In, Out, LoopStart, Eof}
+ */
+
+
+class Parser {
+    public:
+        Parser(Lexer & lexer) : lexer_(lexer) {}
+        Program parseProgram();
+        StmtList parseStmtList();
+    private:
+        Lexer &lexer_;
+};
+
+#endif
