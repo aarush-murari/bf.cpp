@@ -34,20 +34,17 @@ Token Lexer::next() {
 }
 
 Token Lexer::getToken() {
-    if (!peekVector_.isEmpty()) {
-        return peekVector_.pop();
+    if (!peekDeque_.empty()) {
+        Token t = peekDeque_.front();
+        peekDeque_.pop_front();
+        return t; 
     }
-    else {
-        return next();
-    }
+    return next();
 }
 
-std::vector<Token> Lexer::peak(std::size_t n) {
-    if (std::size_t size = peekVector_.size() < n) {
-        n -= size;
+std::vector<Token> Lexer::peek(std::size_t n) {
+    while (peekDeque_.size() < n) {
+        peekDeque_.push_back(next());
     }
-    for (std::size_t i = 0; i < n; i++) {
-        peekVector_.push_back(next());
-    }
-    
+    return std::vector<Token>(peekDeque_.begin(), peekDeque_.begin() + n);
 }
