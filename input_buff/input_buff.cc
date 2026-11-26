@@ -10,10 +10,14 @@ InputBuff::InputBuff(const std::string &fname) {
         throw std::runtime_error("Failed to open file: " + fname);
     }
     ss << in.rdbuf();
-    if (ss.tellp() != std::filesystem::file_size((fname))) {
-        throw std::runtime_error("Failed to open file: " + fname);
+    if (ss.bad()) {
+        throw std::runtime_error("Failed to read file: " + fname);
     }
     ss.clear();   // empty file leaves failbit set after the slurp
+    const auto written = static_cast<std::uintmax_t>(static_cast<std::streamoff>(ss.tellp()));
+    if (written != std::filesystem::file_size(fname)) {
+        throw std::runtime_error("Failed to open file: " + fname);
+    }
 }
 
 // Clears only eof/fail; keeps badbit so real I/O errors stay visible.
