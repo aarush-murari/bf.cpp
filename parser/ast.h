@@ -3,6 +3,8 @@
 
 #include "../lexer/lexer.h"
 #include <cassert>
+#include <string>
+#include <variant>
 #include <vector>
 
 /*
@@ -29,30 +31,75 @@
  * Follow-Sets
  * ----------
  * Follow(PROGRAM)      = {Eof}
- * Follow(STMT_LIST)    = {Eof}
- * Follow(STMT)         = {Inc, Dec, L, R< In, Out, LoopStart, Eof}
- * Follow(LOOP)         = {Inc, Dec, L, R< In, Out, LoopStart, Eof} 
- * Follow(CND)          = {Inc, Dec, L, R< In, Out, LoopStart, Eof}
+ * Follow(STMT_LIST)    = {LoopEnd, Eof}
+ * Follow(STMT)         = {Inc, Dec, L, R< In, Out, LoopStart, LoopEnd, Eof}
+ * Follow(LOOP)         = {Inc, Dec, L, R< In, Out, LoopStart, LoopEnd, Eof} 
+ * Follow(CND)          = {Inc, Dec, L, R< In, Out, LoopStart, LoopEnd, Eof}
  */
 
-struct Program {
-};
 
-struct Stmt {};
 
-struct CmdStmt : public Stmt {
-    enum class StmtKind {Inc, Dec, L, R, In, Out};
-    StmtKind kind;
-    explicit CmdStmt(StmtKind kind) : kind(kind) {}
-    explicit CmdStmt(TokenKind k) : kind(static_cast<StmtKind>(k)) {};
-};
+struct LoopStmt;
+class CmdStmt;
+using Stmt = std::variant<CmdStmt, LoopStmt>;
 
-struct StmtList : public Program {
+
+struct StmtList {
     std::vector<Stmt> stmtList;
 };
 
-struct LoopStmt : public Stmt {
+struct Program {
     StmtList stmtList;
+};
+struct LoopStmt {
+    StmtList stmtList;
+};
+
+class CmdStmt {
+    public: 
+        enum class StmtKind {Inc, Dec, L, R, In, Out};
+        explicit CmdStmt() = default;
+        explicit CmdStmt(Token token) : kind_(static_cast<StmtKind>(token.kind)), token_(token) {};
+        void setToken(Token token) {
+            kind_ = static_cast<StmtKind>(token.kind);
+            token_ = token;
+        }
+        
+        Token getToken() const {
+            return token_;
+        }
+        
+        StmtKind getKind() const {
+            return kind_;
+        }
+
+        std::string toString() const {
+            std::string stmtKindStr;
+            switch (kind_) {
+               	case (StmtKind::Inc):
+                    stmtKindStr = "StmtKind::Inc";
+                    break;
+               	case (StmtKind::Dec):
+                    stmtKindStr = "StmtKind::Dec";
+                    break;
+               	case (StmtKind::L):
+                    stmtKindStr = "StmtKind::L";
+                    break;
+               	case (StmtKind::R):
+                    stmtKindStr = "StmtKind::R";
+                    break;
+               	case (StmtKind::In):
+                    stmtKindStr = "StmtKind::In";
+                    break;
+               	case (StmtKind::Out):
+                    stmtKindStr = "StmtKind::Out";
+                    break;
+            }
+            return std::format("<kind: {}, Token: {}>", stmtKindStr, token_.toString());  
+        }
+    private:
+        StmtKind kind_;
+        Token token_;
 };
 
 #endif

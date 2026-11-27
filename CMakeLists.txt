@@ -15,8 +15,7 @@ add_executable(bf
     main.cc
     input_buff/input_buff.cc
     lexer/lexer.cpp
-    # ring_buff/ring_buff.cpp     # uncomment once your RingBuffer is ready
-    # parser/parser.cc            # uncomment when you build the parser
+    parser/parser.cc            # uncomment when you build the parser
 )
 
 target_compile_features(bf PRIVATE cxx_std_20)

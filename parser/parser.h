@@ -29,7 +29,7 @@
  * Follow-Sets
  * ----------
  * Follow(PROGRAM)      = {Eof}
- * Follow(STMT_LIST)    = {Eof}
+ * Follow(STMT_LIST)    = {LoopEnd, Eof}
  * Follow(STMT)         = {Inc, Dec, L, R< In, Out, LoopStart, Eof}
  * Follow(LOOP)         = {Inc, Dec, L, R< In, Out, LoopStart, Eof} 
  * Follow(CND)          = {Inc, Dec, L, R< In, Out, LoopStart, Eof}
@@ -41,6 +41,10 @@ class Parser {
         Parser(Lexer & lexer) : lexer_(lexer) {}
         Program parseProgram();
         StmtList parseStmtList();
+        Stmt parseStmt();
+        CmdStmt parseCmdStmt();
+        LoopStmt parseLoopStmt();
+        static void printStmtList(StmtList &sl); 
     private:
         Lexer &lexer_;
 };
