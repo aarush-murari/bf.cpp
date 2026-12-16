@@ -1,0 +1,1335 @@
+[
+  {
+    "file": "000_stray_close.bf",
+    "length": 433,
+    "mutations": [
+      "drop_close",
+      "drop_close",
+      "add_open",
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "001_stray_close.bf",
+    "length": 939,
+    "mutations": [
+      "append_close",
+      "drop_open",
+      "reverse_pair"
+    ],
+    "kind": "stray_close",
+    "offset": 937,
+    "line": 15,
+    "col": 30
+  },
+  {
+    "file": "002_unmatched_open.bf",
+    "length": 1021,
+    "mutations": [
+      "drop_close",
+      "append_close",
+      "add_open"
+    ],
+    "kind": "unmatched_open",
+    "offset": 0,
+    "line": 1,
+    "col": 1,
+    "all_open_offsets": [
+      0
+    ]
+  },
+  {
+    "file": "003_stray_close.bf",
+    "length": 236,
+    "mutations": [
+      "drop_open",
+      "prepend_close",
+      "add_open"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "004_stray_close.bf",
+    "length": 58,
+    "mutations": [
+      "drop_open",
+      "add_close",
+      "reverse_pair"
+    ],
+    "kind": "stray_close",
+    "offset": 18,
+    "line": 1,
+    "col": 19
+  },
+  {
+    "file": "005_unmatched_open.bf",
+    "length": 695,
+    "mutations": [
+      "add_open",
+      "append_close",
+      "add_open"
+    ],
+    "kind": "unmatched_open",
+    "offset": 35,
+    "line": 3,
+    "col": 11,
+    "all_open_offsets": [
+      35
+    ]
+  },
+  {
+    "file": "006_unmatched_open.bf",
+    "length": 1278,
+    "mutations": [
+      "drop_close",
+      "add_open"
+    ],
+    "kind": "unmatched_open",
+    "offset": 35,
+    "line": 1,
+    "col": 36,
+    "all_open_offsets": [
+      2,
+      35
+    ]
+  },
+  {
+    "file": "007_unmatched_open.bf",
+    "length": 861,
+    "mutations": [
+      "add_open",
+      "reverse_pair"
+    ],
+    "kind": "unmatched_open",
+    "offset": 1,
+    "line": 1,
+    "col": 2,
+    "all_open_offsets": [
+      1
+    ]
+  },
+  {
+    "file": "008_stray_close.bf",
+    "length": 166,
+    "mutations": [
+      "append_close",
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "009_stray_close.bf",
+    "length": 398,
+    "mutations": [
+      "add_close",
+      "prepend_close",
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "010_unmatched_open.bf",
+    "length": 825,
+    "mutations": [
+      "add_open",
+      "drop_close",
+      "drop_open"
+    ],
+    "kind": "unmatched_open",
+    "offset": 0,
+    "line": 1,
+    "col": 1,
+    "all_open_offsets": [
+      0
+    ]
+  },
+  {
+    "file": "011_stray_close.bf",
+    "length": 740,
+    "mutations": [
+      "reverse_pair",
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 739,
+    "line": 13,
+    "col": 23
+  },
+  {
+    "file": "012_stray_close.bf",
+    "length": 1438,
+    "mutations": [
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "013_stray_close.bf",
+    "length": 1337,
+    "mutations": [
+      "prepend_close",
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "014_stray_close.bf",
+    "length": 1711,
+    "mutations": [
+      "reverse_pair",
+      "prepend_close",
+      "reverse_pair"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "015_stray_close.bf",
+    "length": 379,
+    "mutations": [
+      "reverse_pair",
+      "drop_open",
+      "add_close",
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 375,
+    "line": 4,
+    "col": 12
+  },
+  {
+    "file": "016_unmatched_open.bf",
+    "length": 599,
+    "mutations": [
+      "add_open",
+      "add_open",
+      "drop_open",
+      "drop_close"
+    ],
+    "kind": "unmatched_open",
+    "offset": 244,
+    "line": 3,
+    "col": 140,
+    "all_open_offsets": [
+      200,
+      244
+    ]
+  },
+  {
+    "file": "017_stray_close.bf",
+    "length": 18,
+    "mutations": [
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 17,
+    "line": 1,
+    "col": 18
+  },
+  {
+    "file": "018_unmatched_open.bf",
+    "length": 1663,
+    "mutations": [
+      "drop_close",
+      "add_open"
+    ],
+    "kind": "unmatched_open",
+    "offset": 8,
+    "line": 1,
+    "col": 9,
+    "all_open_offsets": [
+      3,
+      8
+    ]
+  },
+  {
+    "file": "019_stray_close.bf",
+    "length": 1839,
+    "mutations": [
+      "add_close",
+      "append_close",
+      "drop_open",
+      "reverse_pair"
+    ],
+    "kind": "stray_close",
+    "offset": 1836,
+    "line": 18,
+    "col": 114
+  },
+  {
+    "file": "020_unmatched_open.bf",
+    "length": 1538,
+    "mutations": [
+      "drop_close",
+      "reverse_pair",
+      "reverse_pair"
+    ],
+    "kind": "unmatched_open",
+    "offset": 9,
+    "line": 1,
+    "col": 10,
+    "all_open_offsets": [
+      9
+    ]
+  },
+  {
+    "file": "021_stray_close.bf",
+    "length": 1724,
+    "mutations": [
+      "reverse_pair",
+      "reverse_pair",
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 1723,
+    "line": 10,
+    "col": 296
+  },
+  {
+    "file": "022_stray_close.bf",
+    "length": 1431,
+    "mutations": [
+      "prepend_close",
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "023_stray_close.bf",
+    "length": 1577,
+    "mutations": [
+      "drop_open",
+      "add_open",
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 1576,
+    "line": 14,
+    "col": 271
+  },
+  {
+    "file": "024_unmatched_open.bf",
+    "length": 1320,
+    "mutations": [
+      "drop_close",
+      "append_close",
+      "drop_close"
+    ],
+    "kind": "unmatched_open",
+    "offset": 19,
+    "line": 1,
+    "col": 20,
+    "all_open_offsets": [
+      19
+    ]
+  },
+  {
+    "file": "025_unmatched_open.bf",
+    "length": 1108,
+    "mutations": [
+      "add_open"
+    ],
+    "kind": "unmatched_open",
+    "offset": 1,
+    "line": 1,
+    "col": 2,
+    "all_open_offsets": [
+      1
+    ]
+  },
+  {
+    "file": "026_stray_close.bf",
+    "length": 257,
+    "mutations": [
+      "reverse_pair",
+      "prepend_close",
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "027_stray_close.bf",
+    "length": 1720,
+    "mutations": [
+      "append_close",
+      "drop_close",
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "028_stray_close.bf",
+    "length": 247,
+    "mutations": [
+      "reverse_pair",
+      "prepend_close",
+      "drop_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "029_stray_close.bf",
+    "length": 1462,
+    "mutations": [
+      "reverse_pair",
+      "add_close",
+      "add_close",
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "030_stray_close.bf",
+    "length": 15,
+    "mutations": [
+      "reverse_pair",
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 12,
+    "line": 1,
+    "col": 13
+  },
+  {
+    "file": "031_stray_close.bf",
+    "length": 12,
+    "mutations": [
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 11,
+    "line": 1,
+    "col": 12
+  },
+  {
+    "file": "032_stray_close.bf",
+    "length": 40,
+    "mutations": [
+      "reverse_pair",
+      "prepend_close",
+      "append_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "033_stray_close.bf",
+    "length": 1595,
+    "mutations": [
+      "drop_open",
+      "drop_open",
+      "append_close"
+    ],
+    "kind": "stray_close",
+    "offset": 1592,
+    "line": 12,
+    "col": 4
+  },
+  {
+    "file": "034_stray_close.bf",
+    "length": 1148,
+    "mutations": [
+      "append_close",
+      "append_close"
+    ],
+    "kind": "stray_close",
+    "offset": 1146,
+    "line": 16,
+    "col": 173
+  },
+  {
+    "file": "035_unmatched_open.bf",
+    "length": 1274,
+    "mutations": [
+      "add_open",
+      "add_open",
+      "add_open"
+    ],
+    "kind": "unmatched_open",
+    "offset": 5,
+    "line": 1,
+    "col": 6,
+    "all_open_offsets": [
+      0,
+      1,
+      5
+    ]
+  },
+  {
+    "file": "036_stray_close.bf",
+    "length": 223,
+    "mutations": [
+      "prepend_close",
+      "drop_close",
+      "add_open"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "037_stray_close.bf",
+    "length": 212,
+    "mutations": [
+      "add_close",
+      "drop_open",
+      "append_close",
+      "reverse_pair"
+    ],
+    "kind": "stray_close",
+    "offset": 39,
+    "line": 2,
+    "col": 23
+  },
+  {
+    "file": "038_stray_close.bf",
+    "length": 1616,
+    "mutations": [
+      "drop_open",
+      "append_close"
+    ],
+    "kind": "stray_close",
+    "offset": 1614,
+    "line": 17,
+    "col": 41
+  },
+  {
+    "file": "039_stray_close.bf",
+    "length": 342,
+    "mutations": [
+      "prepend_close",
+      "reverse_pair",
+      "append_close",
+      "add_open"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "040_stray_close.bf",
+    "length": 465,
+    "mutations": [
+      "add_open",
+      "prepend_close",
+      "add_open",
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "041_stray_close.bf",
+    "length": 957,
+    "mutations": [
+      "add_close",
+      "drop_open",
+      "drop_close",
+      "reverse_pair"
+    ],
+    "kind": "stray_close",
+    "offset": 956,
+    "line": 11,
+    "col": 210
+  },
+  {
+    "file": "042_stray_close.bf",
+    "length": 1530,
+    "mutations": [
+      "add_close",
+      "prepend_close",
+      "prepend_close",
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "043_stray_close.bf",
+    "length": 1786,
+    "mutations": [
+      "append_close",
+      "append_close"
+    ],
+    "kind": "stray_close",
+    "offset": 1784,
+    "line": 23,
+    "col": 56
+  },
+  {
+    "file": "044_stray_close.bf",
+    "length": 306,
+    "mutations": [
+      "drop_open",
+      "reverse_pair",
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 304,
+    "line": 7,
+    "col": 94
+  },
+  {
+    "file": "045_stray_close.bf",
+    "length": 260,
+    "mutations": [
+      "add_open",
+      "prepend_close",
+      "append_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "046_stray_close.bf",
+    "length": 549,
+    "mutations": [
+      "add_close",
+      "add_close",
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 70,
+    "line": 4,
+    "col": 21
+  },
+  {
+    "file": "047_unmatched_open.bf",
+    "length": 1078,
+    "mutations": [
+      "drop_close",
+      "drop_close"
+    ],
+    "kind": "unmatched_open",
+    "offset": 91,
+    "line": 1,
+    "col": 92,
+    "all_open_offsets": [
+      90,
+      91
+    ]
+  },
+  {
+    "file": "048_stray_close.bf",
+    "length": 1375,
+    "mutations": [
+      "append_close",
+      "reverse_pair",
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "049_stray_close.bf",
+    "length": 1541,
+    "mutations": [
+      "drop_open",
+      "add_open",
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 1540,
+    "line": 23,
+    "col": 62
+  },
+  {
+    "file": "050_stray_close.bf",
+    "length": 970,
+    "mutations": [
+      "add_close",
+      "add_open",
+      "append_close"
+    ],
+    "kind": "stray_close",
+    "offset": 969,
+    "line": 16,
+    "col": 88
+  },
+  {
+    "file": "051_stray_close.bf",
+    "length": 157,
+    "mutations": [
+      "drop_open",
+      "add_close",
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 154,
+    "line": 3,
+    "col": 19
+  },
+  {
+    "file": "052_stray_close.bf",
+    "length": 402,
+    "mutations": [
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "053_stray_close.bf",
+    "length": 1590,
+    "mutations": [
+      "reverse_pair",
+      "reverse_pair",
+      "add_close",
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "054_stray_close.bf",
+    "length": 1434,
+    "mutations": [
+      "append_close",
+      "append_close",
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "055_stray_close.bf",
+    "length": 69,
+    "mutations": [
+      "add_close",
+      "add_close",
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 37,
+    "line": 2,
+    "col": 35
+  },
+  {
+    "file": "056_stray_close.bf",
+    "length": 1567,
+    "mutations": [
+      "append_close",
+      "add_close",
+      "add_open",
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 1565,
+    "line": 19,
+    "col": 22
+  },
+  {
+    "file": "057_stray_close.bf",
+    "length": 1364,
+    "mutations": [
+      "prepend_close",
+      "prepend_close",
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "058_stray_close.bf",
+    "length": 549,
+    "mutations": [
+      "add_open",
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "059_stray_close.bf",
+    "length": 1708,
+    "mutations": [
+      "append_close",
+      "append_close"
+    ],
+    "kind": "stray_close",
+    "offset": 1706,
+    "line": 21,
+    "col": 113
+  },
+  {
+    "file": "060_stray_close.bf",
+    "length": 1826,
+    "mutations": [
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 1825,
+    "line": 15,
+    "col": 214
+  },
+  {
+    "file": "061_stray_close.bf",
+    "length": 1312,
+    "mutations": [
+      "append_close"
+    ],
+    "kind": "stray_close",
+    "offset": 1311,
+    "line": 17,
+    "col": 4
+  },
+  {
+    "file": "062_stray_close.bf",
+    "length": 1498,
+    "mutations": [
+      "drop_open",
+      "prepend_close",
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "063_stray_close.bf",
+    "length": 1701,
+    "mutations": [
+      "reverse_pair",
+      "prepend_close",
+      "append_close",
+      "reverse_pair"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "064_unmatched_open.bf",
+    "length": 1699,
+    "mutations": [
+      "reverse_pair",
+      "add_open",
+      "reverse_pair"
+    ],
+    "kind": "unmatched_open",
+    "offset": 83,
+    "line": 3,
+    "col": 54,
+    "all_open_offsets": [
+      83
+    ]
+  },
+  {
+    "file": "065_stray_close.bf",
+    "length": 930,
+    "mutations": [
+      "drop_close",
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "066_stray_close.bf",
+    "length": 176,
+    "mutations": [
+      "drop_open",
+      "prepend_close",
+      "append_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "067_stray_close.bf",
+    "length": 109,
+    "mutations": [
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "068_stray_close.bf",
+    "length": 1914,
+    "mutations": [
+      "drop_open",
+      "append_close"
+    ],
+    "kind": "stray_close",
+    "offset": 1912,
+    "line": 28,
+    "col": 162
+  },
+  {
+    "file": "069_stray_close.bf",
+    "length": 562,
+    "mutations": [
+      "prepend_close",
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "070_stray_close.bf",
+    "length": 537,
+    "mutations": [
+      "drop_close",
+      "prepend_close",
+      "prepend_close",
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "071_stray_close.bf",
+    "length": 1728,
+    "mutations": [
+      "prepend_close",
+      "append_close",
+      "add_open"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "072_unmatched_open.bf",
+    "length": 374,
+    "mutations": [
+      "drop_close",
+      "append_close",
+      "drop_close"
+    ],
+    "kind": "unmatched_open",
+    "offset": 27,
+    "line": 1,
+    "col": 28,
+    "all_open_offsets": [
+      27
+    ]
+  },
+  {
+    "file": "073_stray_close.bf",
+    "length": 1648,
+    "mutations": [
+      "append_close",
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 1646,
+    "line": 22,
+    "col": 56
+  },
+  {
+    "file": "074_stray_close.bf",
+    "length": 1053,
+    "mutations": [
+      "reverse_pair",
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 1052,
+    "line": 20,
+    "col": 28
+  },
+  {
+    "file": "075_stray_close.bf",
+    "length": 1143,
+    "mutations": [
+      "add_open",
+      "reverse_pair",
+      "add_open",
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "076_stray_close.bf",
+    "length": 348,
+    "mutations": [
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 347,
+    "line": 5,
+    "col": 36
+  },
+  {
+    "file": "077_stray_close.bf",
+    "length": 231,
+    "mutations": [
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 105,
+    "line": 3,
+    "col": 22
+  },
+  {
+    "file": "078_unmatched_open.bf",
+    "length": 195,
+    "mutations": [
+      "drop_close"
+    ],
+    "kind": "unmatched_open",
+    "offset": 6,
+    "line": 1,
+    "col": 7,
+    "all_open_offsets": [
+      6
+    ]
+  },
+  {
+    "file": "079_stray_close.bf",
+    "length": 534,
+    "mutations": [
+      "drop_open",
+      "drop_open",
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 531,
+    "line": 4,
+    "col": 25
+  },
+  {
+    "file": "080_stray_close.bf",
+    "length": 104,
+    "mutations": [
+      "append_close",
+      "append_close",
+      "prepend_close",
+      "reverse_pair"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "081_stray_close.bf",
+    "length": 1812,
+    "mutations": [
+      "add_close",
+      "add_close",
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 1808,
+    "line": 22,
+    "col": 231
+  },
+  {
+    "file": "082_stray_close.bf",
+    "length": 478,
+    "mutations": [
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 477,
+    "line": 5,
+    "col": 149
+  },
+  {
+    "file": "083_stray_close.bf",
+    "length": 1836,
+    "mutations": [
+      "prepend_close",
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "084_stray_close.bf",
+    "length": 291,
+    "mutations": [
+      "append_close",
+      "add_close",
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 288,
+    "line": 4,
+    "col": 54
+  },
+  {
+    "file": "085_stray_close.bf",
+    "length": 335,
+    "mutations": [
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 11,
+    "line": 1,
+    "col": 12
+  },
+  {
+    "file": "086_unmatched_open.bf",
+    "length": 233,
+    "mutations": [
+      "add_open",
+      "reverse_pair"
+    ],
+    "kind": "unmatched_open",
+    "offset": 64,
+    "line": 2,
+    "col": 40,
+    "all_open_offsets": [
+      64
+    ]
+  },
+  {
+    "file": "087_stray_close.bf",
+    "length": 1317,
+    "mutations": [
+      "reverse_pair",
+      "reverse_pair",
+      "prepend_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "088_unmatched_open.bf",
+    "length": 1307,
+    "mutations": [
+      "drop_close",
+      "reverse_pair",
+      "reverse_pair"
+    ],
+    "kind": "unmatched_open",
+    "offset": 18,
+    "line": 1,
+    "col": 19,
+    "all_open_offsets": [
+      18
+    ]
+  },
+  {
+    "file": "089_stray_close.bf",
+    "length": 1328,
+    "mutations": [
+      "add_close",
+      "append_close",
+      "reverse_pair"
+    ],
+    "kind": "stray_close",
+    "offset": 1326,
+    "line": 18,
+    "col": 139
+  },
+  {
+    "file": "090_stray_close.bf",
+    "length": 1854,
+    "mutations": [
+      "drop_open",
+      "prepend_close",
+      "add_open"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "091_stray_close.bf",
+    "length": 1430,
+    "mutations": [
+      "append_close",
+      "append_close",
+      "append_close"
+    ],
+    "kind": "stray_close",
+    "offset": 1427,
+    "line": 12,
+    "col": 39
+  },
+  {
+    "file": "092_unmatched_open.bf",
+    "length": 296,
+    "mutations": [
+      "append_close",
+      "drop_close",
+      "add_open"
+    ],
+    "kind": "unmatched_open",
+    "offset": 5,
+    "line": 1,
+    "col": 6,
+    "all_open_offsets": [
+      5
+    ]
+  },
+  {
+    "file": "093_stray_close.bf",
+    "length": 145,
+    "mutations": [
+      "reverse_pair",
+      "drop_open",
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 88,
+    "line": 2,
+    "col": 30
+  },
+  {
+    "file": "094_stray_close.bf",
+    "length": 135,
+    "mutations": [
+      "prepend_close",
+      "reverse_pair",
+      "reverse_pair",
+      "drop_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  },
+  {
+    "file": "095_stray_close.bf",
+    "length": 466,
+    "mutations": [
+      "drop_open"
+    ],
+    "kind": "stray_close",
+    "offset": 465,
+    "line": 5,
+    "col": 84
+  },
+  {
+    "file": "096_unmatched_open.bf",
+    "length": 856,
+    "mutations": [
+      "add_open",
+      "drop_close"
+    ],
+    "kind": "unmatched_open",
+    "offset": 63,
+    "line": 2,
+    "col": 30,
+    "all_open_offsets": [
+      2,
+      63
+    ]
+  },
+  {
+    "file": "097_stray_close.bf",
+    "length": 515,
+    "mutations": [
+      "add_close",
+      "drop_close",
+      "drop_open",
+      "add_close"
+    ],
+    "kind": "stray_close",
+    "offset": 513,
+    "line": 7,
+    "col": 51
+  },
+  {
+    "file": "098_stray_close.bf",
+    "length": 614,
+    "mutations": [
+      "drop_open",
+      "reverse_pair",
+      "drop_open",
+      "append_close"
+    ],
+    "kind": "stray_close",
+    "offset": 611,
+    "line": 6,
+    "col": 147
+  },
+  {
+    "file": "099_stray_close.bf",
+    "length": 1717,
+    "mutations": [
+      "prepend_close",
+      "prepend_close",
+      "append_close"
+    ],
+    "kind": "stray_close",
+    "offset": 0,
+    "line": 1,
+    "col": 1
+  }
+]
