@@ -1,6 +1,7 @@
 #include "parser.h"
 #include "lexer/lexer.h"
 #include "parser/ast.h"
+#include <cstddef>
 #include <iostream>
 #include <stdexcept>
 
@@ -15,8 +16,12 @@ Program Parser::parseProgram() {
     }
     
     // FOLLOW TEST
-    if (lexer_.peek(1)[0].kind == TokenKind::Eof) {
+    Token followToken = lexer_.peek(1)[0];
+    if (followToken.kind == TokenKind::Eof) {
         return program;
+    }
+    if(followToken.kind == TokenKind::LoopEnd) {
+        throw std::runtime_error(std::format("Unmatched LoopEnd\n\tLine: {}\n\tChar: {}", followToken.line, followToken.col));
     }
     throw std::runtime_error("Invalid parsing of program token");
 }
@@ -26,8 +31,7 @@ StmtList Parser::parseStmtList() {
     Token t = lexer_.peek(1)[0];
     // FIRST TESTS 
     while (t.kind <= TokenKind::LoopStart) {
-        Stmt stmt = parseStmt();
-        stmtList.stmtList.push_back(stmt);
+        stmtList.stmtList.push_back(parseStmt());
         t = lexer_.peek(1)[0];
     }
     if (t.kind == TokenKind::Eof) {
@@ -70,7 +74,7 @@ LoopStmt Parser::parseLoopStmt() {
             lexer_.getToken();
         }
         else {
-            throw std::runtime_error("Unmatched ending loop");
+            throw std::runtime_error(std::format("Unmatched LoopStart\n\tLine: {}\n\tChar: {}", t.line, t.col));
         }
     } 
     else {
@@ -99,15 +103,26 @@ CmdStmt Parser::parseCmdStmt() {
     throw std::runtime_error("Invalid parsing of command statement token");
 }
 
-void Parser::printStmtList(StmtList &sl) {
-    for (Stmt &s : sl.stmtList) {
-        if (CmdStmt *c = std::get_if<CmdStmt>(&s)) {
-            std::cout << c->toString() << std::endl;
+void Parser::printStmtList(const StmtList &sl, std::string &prefix, bool isRoot) {
+    const std::vector<Stmt> &list = sl.stmtList;
+    const std::size_t ogSize = prefix.size();
+    for (std::size_t i = 0; i < list.size(); i++) {
+        const Stmt &s = list[i];
+        const bool isLast = i + 1 == list.size();
+        std::cout << prefix;
+        if (!isRoot) {
+            std::cout << (isLast ? "    └── " : "    ├── "); // we need for offset so tree looks cleaner
         }
-        if (LoopStmt *l = std::get_if<LoopStmt>(&s)) {
-            std:: cout << "<LoopStart>" << std::endl;
-            printStmtList(l->stmtList);
-            std:: cout << "<LoopEnd>" << std::endl;
+        if (const CmdStmt *c = std::get_if<CmdStmt>(&s)) {
+            std::cout << c->toString() << '\n';
+        } else if (const LoopStmt *l = std::get_if<LoopStmt>(&s)) {
+            std::cout << "<LoopStart>\n";
+            if (!isRoot) {
+                prefix += isLast ? "    " : "    │   "; // don't know why. somehow not ofsetting the blank line just preserves formatting of the loop_end
+            }
+            printStmtList(l->stmtList, prefix, false);
+            std::cout << prefix << "<LoopEnd>\n";   // prefix is "" at the root, so no isRoot check needed
+            prefix.resize(ogSize);
         }
     }
 }

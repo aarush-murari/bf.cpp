@@ -44,7 +44,7 @@ class Parser {
         Stmt parseStmt();
         CmdStmt parseCmdStmt();
         LoopStmt parseLoopStmt();
-        static void printStmtList(StmtList &sl); 
+        static void printStmtList(const StmtList &sl, std::string& prefix, bool isRoot = true); 
     private:
         Lexer &lexer_;
 };
