@@ -38,7 +38,8 @@ add_executable(bf
     input_buff/input_buff.cc
     lexer/lexer.cpp
     parser/parser.cc            # uncomment when you build the parser
-    emit_llvm/emit_llvm.cpp           
+    emit_llvm/emit_llvm.cpp
+    backend/backend.cpp
 )
 
 target_compile_features(bf PRIVATE cxx_std_20)
@@ -56,7 +57,17 @@ target_compile_definitions(bf PRIVATE ${LLVM_DEFINITIONS_LIST})
 if(BF_LLVM_SHARED)
     target_link_libraries(bf PRIVATE LLVM)
 else()
-    llvm_map_components_to_libnames(LLVM_LIBS core support targetparser irreader)
+    llvm_map_components_to_libnames(LLVM_LIBS
+        core
+        support
+        targetparser
+        irreader
+        orcjit
+        codegen
+        mc
+        target
+        ${LLVM_TARGETS_TO_BUILD}
+    )
     target_link_libraries(bf PRIVATE ${LLVM_LIBS})
 endif()
 

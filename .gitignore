@@ -1,6 +1,9 @@
 # Prerequisites
 *.d
 
+# Test
+tests/*.ll
+
 # Compiled Object files
 *.slo
 *.lo
