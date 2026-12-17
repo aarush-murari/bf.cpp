@@ -35,7 +35,6 @@
  * Follow(CND)          = {Inc, Dec, L, R< In, Out, LoopStart, Eof}
  */
 
-
 class Parser {
     public:
         Parser(Lexer & lexer) : lexer_(lexer) {}
@@ -47,6 +46,8 @@ class Parser {
         static void printStmtList(const StmtList &sl, std::string& prefix, bool isRoot = true); 
     private:
         Lexer &lexer_;
+        static constexpr std::size_t kMaxLoopDepth = 1000;
+        std::size_t loopDepth_ = 0;
 };
 
 #endif

@@ -2,6 +2,7 @@
 #include "lexer/lexer.h"
 #include "parser/ast.h"
 #include <cstddef>
+#include <format>
 #include <iostream>
 #include <stdexcept>
 
@@ -31,7 +32,13 @@ StmtList Parser::parseStmtList() {
     Token t = lexer_.peek(1)[0];
     // FIRST TESTS 
     while (t.kind <= TokenKind::LoopStart) {
-        stmtList.stmtList.push_back(parseStmt());
+        Stmt stmt = parseStmt();
+        CmdStmt *cmdStmt = std::get_if<CmdStmt>(&stmt);
+        if (cmdStmt && cmdStmt->getCount() == 0) {
+            t = lexer_.peek(1)[0];
+            continue;
+        }
+        stmtList.stmtList.push_back(stmt);
         t = lexer_.peek(1)[0];
     }
     if (t.kind == TokenKind::Eof) {
@@ -69,7 +76,11 @@ LoopStmt Parser::parseLoopStmt() {
     Token t = lexer_.peek(1)[0];
     if (t.kind == TokenKind::LoopStart) {
         lexer_.getToken();
+        if (++loopDepth_ > kMaxLoopDepth) {
+            throw std::runtime_error(std::format("Loops nested too deeply\n\tLine: {}\n\tChar: {}", t.line, t.col));
+        }
         loopStmt.stmtList = parseStmtList();
+        --loopDepth_;
         if(lexer_.peek(1)[0].kind == TokenKind::LoopEnd) {
             lexer_.getToken();
         }
@@ -92,10 +103,47 @@ LoopStmt Parser::parseLoopStmt() {
 CmdStmt Parser::parseCmdStmt() {
     CmdStmt cmdStmt;
     Token t = lexer_.peek(1)[0];
-    if (t.kind < TokenKind::LoopStart) {
+    if (t.kind < TokenKind::LoopStart && t.kind <= TokenKind::Dec) {
         lexer_.getToken();
         cmdStmt.setToken(t);
+        t = lexer_.peek(1)[0];
+        while (t.kind <= TokenKind::Dec) {
+            lexer_.getToken();
+            if (t.kind == TokenKind::Inc) {
+                cmdStmt.incCount();
+            }
+            else if (t.kind == TokenKind::Dec) {
+                cmdStmt.decCount();
+            }
+            t = lexer_.peek(1)[0];
+        }
     } 
+    else if (t.kind < TokenKind::LoopStart && t.kind == TokenKind::R) {
+        lexer_.getToken();
+        cmdStmt.setToken(t);
+        t = lexer_.peek(1)[0];
+        while (t.kind == TokenKind::R) {
+            lexer_.getToken();
+            cmdStmt.incCount();
+            t = lexer_.peek(1)[0];
+        }
+    } 
+    else if (t.kind < TokenKind::LoopStart && t.kind == TokenKind::L) {
+        lexer_.getToken();
+        cmdStmt.setToken(t);
+        t = lexer_.peek(1)[0];
+        while (t.kind == TokenKind::L) {
+            lexer_.getToken();
+            cmdStmt.incCount();
+            t = lexer_.peek(1)[0];
+        }
+    } 
+    else if (t.kind < TokenKind::LoopStart) {
+        lexer_.getToken();
+        cmdStmt.setToken(t);
+        t = lexer_.peek(1)[0];
+    } 
+    
     Token follow_token = lexer_.peek(1)[0]; 
     if (follow_token.kind <= TokenKind::LoopEnd || follow_token.kind == TokenKind::Eof ) {
         return cmdStmt;

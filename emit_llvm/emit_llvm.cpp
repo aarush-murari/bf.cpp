@@ -505,19 +505,12 @@ llvm::BasicBlock* emit_commands(const StmtList &sl,
     for (std::size_t i = 0; i < list.size(); i++) {
         const Stmt &s = list[i];
         if (const CmdStmt *c = std::get_if<CmdStmt>(&s)) {
-            if (c->getKind() == CmdStmt::StmtKind::Inc) {
+            if (c->getKind() == CmdStmt::StmtKind::Add) {
                 llvm::Value *tapeData = builder.CreateLoad(builder.getPtrTy(), builder.CreateStructGEP(tapeType, tape, 0));
                 llvm::Value *headPos  = builder.CreateLoad(builder.getInt64Ty(), builder.CreateStructGEP(tapeType, tape, 1));
                 llvm::Value *cellPtr  = builder.CreateGEP(builder.getInt8Ty(), tapeData, headPos);
                 llvm::Value *cell     = builder.CreateLoad(builder.getInt8Ty(), cellPtr);
-                builder.CreateStore(builder.CreateAdd(cell, builder.getInt8(1)), cellPtr);
-            }
-            else if (c->getKind() == CmdStmt::StmtKind::Dec) {
-                llvm::Value *tapeData = builder.CreateLoad(builder.getPtrTy(), builder.CreateStructGEP(tapeType, tape, 0));
-                llvm::Value *headPos  = builder.CreateLoad(builder.getInt64Ty(), builder.CreateStructGEP(tapeType, tape, 1));
-                llvm::Value *cellPtr  = builder.CreateGEP(builder.getInt8Ty(), tapeData, headPos);
-                llvm::Value *cell     = builder.CreateLoad(builder.getInt8Ty(), cellPtr);
-                builder.CreateStore(builder.CreateSub(cell, builder.getInt8(1)), cellPtr);
+                builder.CreateStore(builder.CreateAdd(cell, builder.getInt8(c->getCount())), cellPtr);
             }
             else if (c->getKind() == CmdStmt::StmtKind::In) {
                 llvm::Value *tapeData = builder.CreateLoad(builder.getPtrTy(), builder.CreateStructGEP(tapeType, tape, 0));
@@ -535,33 +528,29 @@ llvm::BasicBlock* emit_commands(const StmtList &sl,
             }
             else if (c->getKind() == CmdStmt::StmtKind::L) {
                 curBB = llvm::BasicBlock::Create(ctx, "continue", mainFn); // free_data:
-                llvm::BasicBlock* decBB = llvm::BasicBlock::Create(ctx, "dec", mainFn); // free_data:
                 /*
                  * %head_ptr       = getelementptr %tape, ptr %t, i32 0, i32 1     ; &(t->head_pos)
                  * %head_pos       = load i64, ptr %head_ptr                       ; t->head_pos
-                 * %at_left        = icmp eq i64 %head_pos, 0
-                 * br i1 %at_left, label %fail, label %dec
                  */
                 llvm::Value *headPtr = builder.CreateStructGEP(tapeType, tape, 1);
                 llvm::Value *headPos = builder.CreateLoad(builder.getInt64Ty(), headPtr);
-                builder.CreateCondBr(builder.CreateICmpEQ(headPos, builder.getInt64(0)), curBB, decBB);
-                
-                builder.SetInsertPoint(decBB);
                 /*
-                 * %new_head = sub i64 %head_pos, 1
+                 * %new_head = call i64 @llvm.usub.sat.i64(i64 %head, i64 3)
                  * store i64 %new_head, ptr %head_ptr                              ; t->head_pos--
                  * br curBB
                  */
-                builder.CreateStore(builder.CreateSub(headPos, builder.getInt64(1)), headPtr);
+                llvm::Value *newHead = builder.CreateBinaryIntrinsic(
+                    llvm::Intrinsic::usub_sat, headPos, builder.getInt64(c->getCount()));
+                builder.CreateStore(newHead, headPtr);
                 builder.CreateBr(curBB);
-                
                 builder.SetInsertPoint(curBB);
             }
             else if (c->getKind() == CmdStmt::StmtKind::R) {
                 curBB = llvm::BasicBlock::Create(ctx, "continue", mainFn); // free_data:
                 llvm::BasicBlock* growBB = llvm::BasicBlock::Create(ctx, "grow", mainFn); // free_data:
+                llvm::BasicBlock* checkBB = llvm::BasicBlock::Create(ctx, "checkSize", mainFn); // free_data:
                 llvm::BasicBlock* incHeadBB = llvm::BasicBlock::Create(ctx, "inc_head", mainFn); // free_data:
-
+                
                 /*
                  * %head_ptr       = getelementptr %tape, ptr %t, i32 0, i32 1     ; &(t->head_pos)
                  * %head_pos       = load i64, ptr %head_ptr                       ; t->head_pos
@@ -571,12 +560,12 @@ llvm::BasicBlock* emit_commands(const StmtList &sl,
                  * %needs_to_grow  = icmp eq i64 %head_pos, %ts_m1
                  * br i1 %needs_to_grow, label %grow, label %inc_head
                  */
-                
+                 
                 llvm::Value *headPtr = builder.CreateStructGEP(tapeType, tape, 1);
                 llvm::Value *headPos = builder.CreateLoad(builder.getInt64Ty(), headPtr);
                 llvm::Value *sizePtr = builder.CreateStructGEP(tapeType, tape, 2);
                 llvm::Value *tapeSize = builder.CreateLoad(builder.getInt64Ty(), sizePtr);
-                llvm::Value *growCmp = builder.CreateICmpEQ(headPos, builder.CreateSub(tapeSize, builder.getInt64(1)));
+                llvm::Value *growCmp = builder.CreateICmpUGE(builder.CreateAdd(headPos, builder.getInt64(c->getCount())), tapeSize);
                 builder.CreateCondBr(growCmp, growBB, incHeadBB);
 
                 builder.SetInsertPoint(growBB);
@@ -586,10 +575,17 @@ llvm::BasicBlock* emit_commands(const StmtList &sl,
                  * br i1 %failed_to_grow, label %fail, label %inc_head
                  */
                 llvm::Value *growRet = builder.CreateCall(growTapeFn, {tape}, "grow");
-                builder.CreateCondBr(builder.CreateICmpEQ(growRet, builder.getInt32(0)), fmovrBB, incHeadBB);
+                builder.CreateCondBr(builder.CreateICmpEQ(growRet, builder.getInt32(0)), fmovrBB, checkBB);
 
+                builder.SetInsertPoint(checkBB);
+                
+                llvm::Value *tapeSize2 = builder.CreateLoad(builder.getInt64Ty(), sizePtr);
+                llvm::Value *growCmp2 = builder.CreateICmpUGE(builder.CreateAdd(headPos, builder.getInt64(c->getCount())), tapeSize2);
+
+                builder.CreateCondBr(growCmp2, growBB, incHeadBB);
+                
                 builder.SetInsertPoint(incHeadBB);
-                builder.CreateStore(builder.CreateAdd(headPos, builder.getInt64(1)), headPtr);
+                builder.CreateStore(builder.CreateAdd(headPos, builder.getInt64(c->getCount())), headPtr);
                 builder.CreateBr(curBB);
                 builder.SetInsertPoint(curBB);
             }

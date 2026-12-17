@@ -3,6 +3,7 @@
 
 #include "../lexer/lexer.h"
 #include <cassert>
+#include <format>
 #include <string>
 #include <variant>
 #include <vector>
@@ -57,12 +58,44 @@ struct LoopStmt {
 
 class CmdStmt {
     public: 
-        enum class StmtKind {Inc, Dec, L, R, In, Out};
+        enum class StmtKind {Add, L, R, In, Out};
         explicit CmdStmt() = default;
-        explicit CmdStmt(Token token) : kind_(static_cast<StmtKind>(token.kind)), token_(token) {};
-        void setToken(Token token) {
-            kind_ = static_cast<StmtKind>(token.kind);
+        explicit CmdStmt(Token token, int count = 1) {
+            setToken(token, count);
+        };
+        
+        void setToken(Token token, int count = 1) {
             token_ = token;
+            count_ = count;
+            switch (token.kind) {
+               	case (TokenKind::Inc):
+                    kind_ = StmtKind::Add;
+                    break;
+               	case (TokenKind::Dec):
+                    kind_ = StmtKind::Add;
+                    count_ = -count;
+                    break;
+               	case (TokenKind::L):
+                    kind_ = StmtKind::L;
+                    break;
+               	case (TokenKind::R):
+                    kind_ = StmtKind::R;
+                    break;
+               	case (TokenKind::In):
+                    kind_ = StmtKind::In;
+                    break;
+               	case (TokenKind::Out):
+                    kind_ = StmtKind::Out;
+                    break;
+            }
+        }
+        
+        int incCount() {
+            return ++count_;
+        }
+        
+        int decCount() {
+            return --count_;
         }
         
         Token getToken() const {
@@ -72,15 +105,16 @@ class CmdStmt {
         StmtKind getKind() const {
             return kind_;
         }
+        
+        int getCount() const {
+            return count_;
+        }
 
         std::string toString() const {
             std::string stmtKindStr;
             switch (kind_) {
-               	case (StmtKind::Inc):
+               	case (StmtKind::Add):
                     stmtKindStr = "StmtKind::Inc";
-                    break;
-               	case (StmtKind::Dec):
-                    stmtKindStr = "StmtKind::Dec";
                     break;
                	case (StmtKind::L):
                     stmtKindStr = "StmtKind::L";
@@ -95,11 +129,12 @@ class CmdStmt {
                     stmtKindStr = "StmtKind::Out";
                     break;
             }
-            return std::format("<kind: {}, Token: {}>", stmtKindStr, token_.toString());  
+            return std::format("<kind: {}, Token: {}, count: {}>", stmtKindStr, token_.toString(), count_);  
         }
     private:
-        StmtKind kind_;
+        StmtKind kind_ = StmtKind::Add;
         Token token_;
+        int count_ = 0;
 };
 
 #endif
