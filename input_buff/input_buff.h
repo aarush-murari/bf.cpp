@@ -2,7 +2,6 @@
 #define INPUT_BUFF_H
 
 #include <cstddef>
-#include <sstream>
 #include <string>
 
 class InputBuff {
@@ -14,7 +13,7 @@ class InputBuff {
         bool ungetString(size_t n);             // rewind n positions
         bool isEOF();
     private:
-        void clearEofFail();
-        std::stringstream ss;
+        std::string data_;
+        std::size_t pos_ = 0;
 };
 #endif

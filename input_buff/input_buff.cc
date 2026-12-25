@@ -1,45 +1,39 @@
 #include "input_buff.h"
-#include <filesystem>
 #include <fstream>
 #include <ios>
 #include <stdexcept>
 
 InputBuff::InputBuff(const std::string &fname) {
-    std::ifstream in(fname, std::ios::binary);
+    std::ifstream in(fname, std::ios::binary | std::ios::ate);
     if (!in) {
         throw std::runtime_error("Failed to open file: " + fname);
     }
-    ss << in.rdbuf();
-    if (ss.bad()) {
+    std::streamoff fsize = in.tellg();
+    if (fsize < 0) {
+        throw std::runtime_error("Failed to determine file size: " + fname);
+    }
+    
+    data_.resize(static_cast<std::size_t>(fsize));
+        
+    if (!in.seekg(0, std::ios::beg)) {
+        throw std::runtime_error("Failed to seek file: " + fname);
+    }
+    
+    if (!data_.empty() && !in.read(data_.data(), static_cast<std::streamsize>(data_.size()))) {
         throw std::runtime_error("Failed to read file: " + fname);
     }
-    ss.clear();   // empty file leaves failbit set after the slurp
-    const auto written = static_cast<std::uintmax_t>(static_cast<std::streamoff>(ss.tellp()));
-    if (written != std::filesystem::file_size(fname)) {
-        throw std::runtime_error("Failed to open file: " + fname);
-    }
-}
-
-// Clears only eof/fail; keeps badbit so real I/O errors stay visible.
-void InputBuff::clearEofFail() {
-    ss.clear(ss.rdstate() & ~(std::ios::eofbit | std::ios::failbit));
 }
 
 bool InputBuff::getChar(char &c) {
-    return static_cast<bool>(ss.get(c));
+    if (pos_ >= data_.size()) return false;
+    c = data_[pos_++];
+    return true; 
 }
 
-bool InputBuff::getString(std::string &s, size_t n) {
-    std::string tmp;
-    char c;
-    while (tmp.size() < n) {
-        if (!ss.get(c)) {
-            ungetString(tmp.size());   // restore position; s untouched
-            return false;
-        }
-        tmp.push_back(c);
-    }
-    s += tmp;
+bool InputBuff::getString(std::string &s, std::size_t n) {
+    if (n > data_.size() - pos_) return false;
+    s.append(data_, pos_, n);
+    pos_ += n;
     return true;
 }
 
@@ -47,15 +41,12 @@ bool InputBuff::ungetChar() {
     return ungetString(1);
 }
 
-bool InputBuff::ungetString(size_t n) {
-    clearEofFail();
-    const std::streamoff pos = ss.tellg();          // -1 if stream is bad
-    if (pos < 0 || static_cast<size_t>(pos) < n) {
-        return false;                               // nothing moved, state clean
-    }
-    ss.seekg(pos - static_cast<std::streamoff>(n));
-    return !ss.fail();
+bool InputBuff::ungetString(std::size_t n) {
+    if (n > pos_) return false;  // past start: leave pos_ unchanged
+    pos_ -= n;
+    return true;
 }
- bool InputBuff::isEOF() {
-     return ss.eof();
- }
+
+bool InputBuff::isEOF() {
+    return pos_ >= data_.size();
+}
